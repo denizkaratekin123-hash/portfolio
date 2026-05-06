@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deniz Funnels | $100k DFY Sales Machine Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Mona Sans';
+            src: url('https://github.com/github/mona-sans/raw/main/fonts/webfonts/MonaSans-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Mona Sans';
+            src: url('https://github.com/github/mona-sans/raw/main/fonts/webfonts/MonaSans-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Mona Sans';
+            src: url('https://github.com/github/mona-sans/raw/main/fonts/webfonts/MonaSans-ExtraBold.woff2') format('woff2');
+            font-weight: 800;
+            font-style: normal;
+        }
+
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --gradient-start: #8b5cf6;
+            --gradient-mid: #a855f7;
+            --gradient-end: #06b6d4;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Mona Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 48px;
+            max-width: 1000px;
+        }
+
+        .hero-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+                        linear-gradient(135deg, var(--gradient-start), var(--gradient-end)) border-box;
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.3),
+                        0 0 120px rgba(6, 182, 212, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .highlight {
+            display: block;
+            margin-top: 16px;
+        }
+
+        /* Logo Scroller Section */
+        .logo-section {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-section-title {
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .scroller-wrapper {
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .scroller {
+            display: flex;
+            gap: 80px;
+            width: max-content;
+        }
+
+        .scroller-right {
+            animation: scroll-right 30s linear infinite;
+        }
+
+        .scroller-left {
+            animation: scroll-left 30s linear infinite;
+        }
+
+        @keyframes scroll-right {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .scroller-item {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .scroller-item:hover {
+            opacity: 1;
+            color: var(--text-primary);
+        }
+
+        .scroller-item.featured {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 1;
+        }
+
+        /* Video Testimonials Section */
+        .testimonials {
+            padding: 120px 24px;
+            background: var(--bg-primary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            aspect-ratio: 16/9;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--gradient-start);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2),
+                        0 8px 24px rgba(6, 182, 212, 0.1);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .video-card:hover .video-thumbnail {
+            transform: scale(1.05);
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .play-button::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 24px solid white;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            margin-left: 6px;
+        }
+
+        .video-card:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.5);
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 10px;
+            border-radius: 16px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .video-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .video-info p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Loading spinner for fake videos */
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid transparent;
+            border-top-color: var(--gradient-start);
+            border-right-color: var(--gradient-end);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Real video player */
+        .video-player {
+            position: absolute;
+            inset: 0;
+            display: none;
+        }
+
+        .video-player.active {
+            display: block;
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-thumbnail-placeholder {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        /* Reviews Grid */
+        .reviews {
+            padding: 120px 24px;
+            background: var(--bg-secondary);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .review-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gradient-start);
+            box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .review-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 160px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 48px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.5);
+        }
+
+        .cta-button svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        .calendly-container {
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+        }
+
+        .calendly-inline-widget {
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 24px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 24px;
+            }
+
+            .hero-image {
+                width: 140px;
+                height: 140px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .play-button {
+                width: 60px;
+                height: 60px;
+            }
+
+            .play-button::before {
+                border-left-width: 18px;
+                border-top-width: 10px;
+                border-bottom-width: 10px;
+            }
+        }
+
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img
+                src="f43aad75-f1e8-4b21-a2e3-46c447231f96 copy.png"
+                alt="Deniz - Sales Funnel Expert"
+                class="hero-image"
+            >
+            <h1>
+                What Happens After We Build Your
+                <span class="highlight gradient-text">$100k DFY Sales Machine</span>
+                <span class="highlight" style="font-size: 0.7em; color: var(--text-secondary); font-weight: 500;">that scales on cold traffic</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- Logo Scroller Section -->
+    <section class="logo-section">
+        <p class="logo-section-title">As Seen On</p>
+
+        <!-- Scroller moving right -->
+        <div class="scroller-wrapper" style="margin-bottom: 32px;">
+            <div class="scroller scroller-right">
+                <span class="scroller-item featured">Breaking Barriers</span>
+                <span class="scroller-item">Get Results</span>
+                <span class="scroller-item featured">FacelessLaunchpad</span>
+                <span class="scroller-item">ICP Academy</span>
+                <span class="scroller-item featured">Google News</span>
+                <span class="scroller-item">Digital Marketers</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="scroller-item featured">Breaking Barriers</span>
+                <span class="scroller-item">Get Results</span>
+                <span class="scroller-item featured">FacelessLaunchpad</span>
+                <span class="scroller-item">ICP Academy</span>
+                <span class="scroller-item featured">Google News</span>
+                <span class="scroller-item">Digital Marketers</span>
+            </div>
+        </div>
+
+        <!-- Scroller moving left -->
+        <div class="scroller-wrapper">
+            <div class="scroller scroller-left">
+                <span class="scroller-item">Funnel Experts</span>
+                <span class="scroller-item featured">Revenue Builders</span>
+                <span class="scroller-item">Scale Masters</span>
+                <span class="scroller-item featured">Cold Traffic Kings</span>
+                <span class="scroller-item">DFY Solutions</span>
+                <span class="scroller-item featured">Sales Systems</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="scroller-item">Funnel Experts</span>
+                <span class="scroller-item featured">Revenue Builders</span>
+                <span class="scroller-item">Scale Masters</span>
+                <span class="scroller-item featured">Cold Traffic Kings</span>
+                <span class="scroller-item">DFY Solutions</span>
+                <span class="scroller-item featured">Sales Systems</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header reveal">
+            <p class="section-label gradient-text">Success Stories</p>
+            <h2 class="section-title">Video Case Studies</h2>
+        </div>
+
+        <div class="video-grid">
+            <!-- Giulio - Real Video -->
+            <div class="video-card reveal" data-video="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/6988e3817f6dcf1f545b7e0c.mp4" data-real="true">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a1aa86505125636371512.png" alt="Giulio Testimonial" class="video-thumbnail">
+                <div class="video-overlay">
+                    <div class="play-button"></div>
+                    <div class="video-badge success">300% Revenue Increase</div>
+                    <div class="video-info">
+                        <h3>Giulio</h3>
+                        <p>Scaled revenue by 300%</p>
+                    </div>
+                </div>
+                <div class="video-player">
+                    <video controls>
+                        <source src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/6988e3817f6dcf1f545b7e0c.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <!-- David Newman - Fake Video -->
+            <div class="video-card reveal" data-real="false">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a1aa8634d0a07e12f184e.jpg" alt="David Newman Testimonial" class="video-thumbnail">
+                <div class="video-overlay">
+                    <div class="play-button"></div>
+                    <div class="video-badge">Scaled to $200k/mo</div>
+                    <div class="video-info">
+                        <h3>David Newman</h3>
+                        <p>From $50k to $200k/mo in 90 days</p>
+                    </div>
+                </div>
+                <div class="loading-overlay">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading video...</p>
+                </div>
+            </div>
+
+            <!-- Marco - Fake Video -->
+            <div class="video-card reveal" data-real="false">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a1aa8a41b87585a17c0e6.jpg" alt="Marco Testimonial" class="video-thumbnail">
+                <div class="video-overlay">
+                    <div class="play-button"></div>
+                    <div class="video-badge">5.2x ROAS</div>
+                    <div class="video-info">
+                        <h3>Marco</h3>
+                        <p>Cold traffic funnel generating $85k/mo</p>
+                    </div>
+                </div>
+                <div class="loading-overlay">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading video...</p>
+                </div>
+            </div>
+
+            <!-- Andreas Baulig - Fake Video -->
+            <div class="video-card reveal" data-real="false">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a1aa86505123cd1371511.jpg" alt="Andreas Baulig Testimonial" class="video-thumbnail">
+                <div class="video-overlay">
+                    <div class="play-button"></div>
+                    <div class="video-badge">$1.2M+ Generated</div>
+                    <div class="video-info">
+                        <h3>Andreas Baulig</h3>
+                        <p>Built 7-figure agency sales system</p>
+                    </div>
+                </div>
+                <div class="loading-overlay">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading video...</p>
+                </div>
+            </div>
+
+            <!-- Artist Tools Founder - Video (update src when hosted) -->
+            <div class="video-card reveal" data-real="false">
+                <div class="video-thumbnail video-thumbnail-placeholder">
+                    <span>Artist Tools</span>
+                </div>
+                <div class="video-overlay">
+                    <div class="play-button"></div>
+                    <div class="video-badge">+$10k Revenue</div>
+                    <div class="video-info">
+                        <h3>Artist Tools Founder</h3>
+                        <p>Added $10k in revenue</p>
+                    </div>
+                </div>
+                <div class="loading-overlay">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading video...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Grid Section -->
+    <section class="reviews">
+        <div class="section-header reveal">
+            <p class="section-label gradient-text">Social Proof</p>
+            <h2 class="section-title">Client Reviews & Results</h2>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23c47f6dcf4b7b8e6166.jpg" alt="Client Review 1">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23c47f6dcfd72d8e6165.jpg" alt="Client Review 2">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23c367d7497de21ad72b.jpg" alt="Client Review 3">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23a467d7491a711ad07a.webp" alt="Client Review 4">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23a4634d0a0f9d314426.webp" alt="Client Review 5">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23a46505127533394637.webp" alt="Client Review 6">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23a47bc5a9ca72ff051c.webp" alt="Client Review 7">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23a4a41b8709a719eae0.webp" alt="Client Review 8">
+            </div>
+            <div class="review-card reveal">
+                <img src="https://storage.googleapis.com/msgsndr/laLVUPYEeRpMSuviYxn3/media/698a23c3a41b87b37219f100.jpg" alt="Client Review 9">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section with Calendly -->
+    <section class="cta-section">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">
+                Want to <span class="gradient-text">learn more?</span>
+            </h2>
+            <p class="cta-subtitle">Schedule a completely free consultation below:</p>
+
+            <!-- Calendly inline widget begin -->
+            <div class="calendly-container">
+                <div class="calendly-inline-widget" data-url="https://calendly.com/deniz-karatekin/8-point-cro-consultation?hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
+            </div>
+            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+            <!-- Calendly inline widget end -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Deniz Funnels. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Video card click handlers
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const isReal = this.dataset.real === 'true';
+
+                if (isReal) {
+                    // Show real video player
+                    const overlay = this.querySelector('.video-overlay');
+                    const player = this.querySelector('.video-player');
+                    const video = player.querySelector('video');
+
+                    overlay.style.display = 'none';
+                    player.classList.add('active');
+                    video.play();
+                } else {
+                    // Show infinite loading for fake videos
+                    const overlay = this.querySelector('.video-overlay');
+                    const loading = this.querySelector('.loading-overlay');
+
+                    overlay.style.opacity = '0';
+                    loading.classList.add('active');
+                }
+            });
+        });
+
+        // Pause video when clicking outside
+        document.querySelectorAll('.video-player video').forEach(video => {
+            video.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>
